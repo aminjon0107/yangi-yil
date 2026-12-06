@@ -1,0 +1,39 @@
+# Qorboboni yetib ol — o'yin moduli
+
+## 1. Faylni loyihaga qo'shing
+`santa_chase.py` faylini `bot.py`, `games.py` joylashgan asosiy loyiha papkasiga ko'chiring.
+
+## 2. bot.py fayliga router ulash
+`bot.py` ichida routerlar import qilinadigan joyga qo'shing:
+
+```python
+from santa_chase import router as santa_chase_router
+```
+
+Dispatcher yaratilganidan keyin, polling boshlanishidan OLDIN qo'shing:
+
+```python
+dp.include_router(santa_chase_router)
+```
+
+Agar loyihangizda `dp` o'rniga boshqa dispatcher nomi ishlatilgan bo'lsa,
+`include_router`ni o'sha dispatcher obyektiga qo'llang.
+
+## 3. Botni ishga tushirish
+Git Bash'da virtual muhitni yoqing va:
+
+```bash
+py bot.py
+```
+
+Telegramda:
+- `/santa` — o'yinni boshlash
+- `/santa_top` — o'yin reytingi
+
+## Eslatma
+- Aiogram 3 talab qilinadi.
+- Alohida `santa_chase.db` fayli avtomatik yaratiladi.
+- O'yin holati bot ishlayotgan paytda xotirada saqlanadi; bot qayta ishga tushsa,
+  tugallanmagan o'yinlar yangidan boshlanadi.
+- Ballar SQLite faylida saqlanadi.
+- `santa_chase.db` ni GitHub'ga yuklash shart emas.
